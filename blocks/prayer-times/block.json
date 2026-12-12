@@ -1,0 +1,24 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "salat-times/prayer-times",
+	"title": "Prayer Times",
+	"category": "widgets",
+	"icon": "clock",
+	"description": "Today's salat times for your location, with the next prayer and a countdown.",
+	"keywords": [ "salat", "namaz", "prayer", "adhan", "jamaah" ],
+	"textdomain": "salat-times",
+	"attributes": {
+		"layout": { "type": "string", "default": "" },
+		"scheme": { "type": "string", "default": "" },
+		"lang": { "type": "string", "default": "" }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "left", "center", "right", "wide" ],
+		"spacing": { "margin": true }
+	},
+	"editorScript": "salat-times-blocks",
+	"style": "salat-times",
+	"viewScript": "salat-times"
+}

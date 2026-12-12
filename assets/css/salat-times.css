@@ -1,0 +1,200 @@
+/* Salat Times: daily times (table, card, bar) and the monthly timetable. */
+
+.salat-times,
+.salat-timetable,
+.st-scheme {
+	--st-accent: #0f766e;
+	--st-accent-text: #fff;
+	--st-soft: #f0f7f6;
+	--st-next: #ccebe7;
+	--st-border: #d5e3e1;
+	--st-text: inherit;
+	--st-muted: #5b6b69;
+	box-sizing: border-box;
+	color: var(--st-text);
+	font-variant-numeric: tabular-nums;
+	line-height: 1.45;
+}
+.salat-times *,
+.salat-timetable * { box-sizing: border-box; }
+
+.salat-times--blue   { --st-accent: #2f5fb3; --st-soft: #eef3fb; --st-next: #d3e0f5; --st-border: #d6dfee; --st-muted: #56627a; }
+.salat-times--sky    { --st-accent: #0c7bbd; --st-soft: #edf6fc; --st-next: #cfe8f7; --st-border: #d3e5f0; --st-muted: #4f6573; }
+.salat-times--green  { --st-accent: #2f7d32; --st-soft: #eff7ef; --st-next: #d3ebd4; --st-border: #d8e8d8; --st-muted: #566856; }
+.salat-times--orange { --st-accent: #b45309; --st-soft: #fdf4ea; --st-next: #fbe0c4; --st-border: #f0dcc8; --st-muted: #73604f; }
+.salat-times--gray   { --st-accent: #4b5563; --st-soft: #f4f5f7; --st-next: #e2e5ea; --st-border: #dfe2e6; --st-muted: #5f6670; }
+.salat-times--black  { --st-accent: #1f2328; --st-soft: #f3f3f3; --st-next: #dedede; --st-border: #d9d9d9; --st-muted: #5c5c5c; }
+.salat-times--theme  {
+	--st-accent: currentColor;
+	--st-accent-text: inherit;
+	--st-soft: transparent;
+	--st-next: color-mix(in srgb, currentColor 12%, transparent);
+	--st-border: color-mix(in srgb, currentColor 22%, transparent);
+	--st-muted: inherit;
+}
+
+/* Daily times ------------------------------------------------------------- */
+
+.salat-times {
+	max-width: 420px;
+	margin: 0 0 1.5em;
+	border: 1px solid var(--st-border);
+	border-radius: 8px;
+	overflow: hidden;
+	background: var(--st-soft);
+}
+.salat-times__head {
+	padding: 0.8em 1em;
+	background: var(--st-accent);
+	color: var(--st-accent-text);
+	text-align: center;
+}
+.salat-times--theme .salat-times__head { background: transparent; color: inherit; border-bottom: 1px solid var(--st-border); }
+.salat-times__place { font-weight: 700; font-size: 1.1em; }
+.salat-times__date,
+.salat-times__hijri { font-size: 0.9em; opacity: 0.92; }
+.salat-times__next {
+	padding: 0.5em 1em;
+	border-bottom: 1px solid var(--st-border);
+	font-weight: 600;
+	text-align: center;
+}
+.salat-times__table {
+	width: 100%;
+	margin: 0;
+	border: 0;
+	border-collapse: collapse;
+	font-size: 1em;
+	background: transparent;
+}
+.salat-times__table th,
+.salat-times__table td {
+	padding: 0.45em 1em;
+	border: 0;
+	border-bottom: 1px solid var(--st-border);
+	background: transparent;
+	text-align: start;
+	white-space: nowrap;
+}
+.salat-times__table thead th {
+	font-size: 0.8em;
+	font-weight: 600;
+	color: var(--st-muted);
+	text-transform: uppercase;
+	letter-spacing: 0.03em;
+}
+.salat-times__table thead th + th { text-align: end; }
+.salat-times__table tbody th { font-weight: 600; }
+.salat-times__table td { text-align: end; }
+.salat-times__table tbody tr:last-child > * { border-bottom: 0; }
+.salat-times__row--sunrise,
+.salat-times__row--imsak,
+.salat-times__row--midnight { color: var(--st-muted); }
+.salat-times__row--sunrise th,
+.salat-times__row--imsak th,
+.salat-times__row--midnight th { font-weight: 400; }
+.salat-times .is-next > *,
+.salat-times li.is-next { background: var(--st-next); }
+.salat-times .is-next th { box-shadow: inset 4px 0 0 var(--st-accent); }
+.salat-times[dir="rtl"] .is-next th { box-shadow: inset -4px 0 0 var(--st-accent); }
+
+/* Card: no headings, larger times. */
+.salat-times--card { border-radius: 14px; box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08); background: #fff; }
+.salat-times--card.salat-times--theme { background: transparent; }
+.salat-times--card .salat-times__head { padding: 1.1em 1em 1em; }
+.salat-times--card .salat-times__place { font-size: 1.25em; }
+.salat-times--card .salat-times__next { background: var(--st-soft); color: var(--st-accent); }
+.salat-times--card.salat-times--theme .salat-times__next { color: inherit; }
+.salat-times--card thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.salat-times--card .salat-times__table th,
+.salat-times--card .salat-times__table td { padding: 0.65em 1.2em; font-size: 1.05em; }
+.salat-times--card .salat-times__table td { font-weight: 600; }
+.salat-times--card .salat-times__table td + td { font-weight: 400; color: var(--st-muted); font-size: 0.9em; }
+
+/* Bar: one line that wraps on small screens. */
+.salat-times--bar { max-width: none; display: flex; flex-wrap: wrap; align-items: stretch; }
+.salat-times--bar .salat-times__head { display: flex; flex-direction: column; justify-content: center; text-align: start; }
+.salat-times--bar .salat-times__next { display: flex; align-items: center; border-bottom: 0; border-inline-end: 1px solid var(--st-border); }
+.salat-times__list { display: flex; flex: 1 1 auto; flex-wrap: wrap; margin: 0; padding: 0; list-style: none; }
+.salat-times__item {
+	display: flex;
+	flex: 1 0 6.5em;
+	flex-direction: column;
+	justify-content: center;
+	margin: 0;
+	padding: 0.5em 0.8em;
+	border-inline-end: 1px solid var(--st-border);
+	text-align: center;
+}
+.salat-times__item:last-child { border-inline-end: 0; }
+.salat-times__name { font-size: 0.85em; color: var(--st-muted); }
+.salat-times__time { font-weight: 700; }
+.salat-times__jamaah { font-size: 0.85em; }
+@media (max-width: 600px) {
+	.salat-times--bar .salat-times__head,
+	.salat-times--bar .salat-times__next { flex: 1 0 100%; border-inline-end: 0; }
+	.salat-times--bar .salat-times__next { border-bottom: 1px solid var(--st-border); justify-content: center; }
+	.salat-times__item { flex-basis: 33%; border-bottom: 1px solid var(--st-border); }
+}
+
+/* Blocks and widgets: let alignment widen the card. */
+.wp-block-salat-times-prayer-times.alignwide .salat-times,
+.wp-block-salat-times-prayer-times.aligncenter .salat-times { margin-inline: auto; }
+.wp-block-salat-times-prayer-times.alignwide .salat-times { max-width: none; }
+
+/* Monthly timetable --------------------------------------------------------- */
+
+.salat-timetable { margin: 0 0 1.5em; }
+.salat-timetable__head { display: flex; align-items: center; gap: 0.5em; margin-bottom: 0.6em; }
+.salat-timetable__title { flex: 1; text-align: center; }
+.salat-timetable__month { display: block; font-size: 1.2em; font-weight: 700; }
+.salat-timetable__place { display: block; font-size: 0.9em; color: var(--st-muted); }
+.salat-timetable__nav {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 2.2em;
+	height: 2.2em;
+	border: 1px solid var(--st-border);
+	border-radius: 50%;
+	color: inherit;
+	font-size: 1.2em;
+	line-height: 1;
+	text-decoration: none;
+}
+.salat-timetable__nav:hover,
+.salat-timetable__nav:focus { background: var(--st-soft); color: var(--st-accent); }
+.salat-timetable__scroll { overflow-x: auto; border: 1px solid var(--st-border); border-radius: 8px; }
+.salat-timetable__table { width: 100%; margin: 0; border: 0; border-collapse: collapse; font-size: 0.92em; }
+.salat-timetable__table th,
+.salat-timetable__table td {
+	padding: 0.4em 0.6em;
+	border: 0;
+	border-bottom: 1px solid var(--st-border);
+	text-align: center;
+	white-space: nowrap;
+}
+.salat-timetable__table thead th { background: var(--st-accent); color: var(--st-accent-text); font-weight: 600; position: sticky; top: 0; }
+.salat-timetable.salat-times--theme thead th { background: transparent; color: inherit; border-bottom-width: 2px; }
+.salat-timetable__table tbody th { text-align: start; font-weight: 600; }
+.salat-timetable__table tbody tr:nth-child(even) > * { background: var(--st-soft); }
+.salat-timetable__table tbody tr.is-friday > * { font-weight: 600; }
+.salat-timetable__table tbody tr.is-today > * { background: var(--st-next); }
+.salat-timetable__table tbody tr:last-child > * { border-bottom: 0; }
+.salat-timetable__hijri-col { color: var(--st-muted); }
+.salat-timetable__foot { margin: 0.6em 0 0; text-align: end; }
+.salat-timetable__print { cursor: pointer; }
+
+@media print {
+	body.salat-times-printing * { visibility: hidden; }
+	body.salat-times-printing .salat-timetable.is-printing,
+	body.salat-times-printing .salat-timetable.is-printing * { visibility: visible; }
+	body.salat-times-printing .salat-timetable.is-printing { position: absolute; top: 0; left: 0; right: 0; }
+	.salat-timetable__nav,
+	.salat-timetable__foot { display: none !important; }
+	.salat-timetable__scroll { overflow: visible; border: 0; }
+	.salat-timetable__table { font-size: 10pt; }
+	.salat-timetable__table th,
+	.salat-timetable__table td { padding: 2pt 4pt; }
+	.salat-timetable__table thead th { color: #000; background: #eee !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

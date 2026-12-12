@@ -1,0 +1,23 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "salat-times/timetable",
+	"title": "Monthly Prayer Timetable",
+	"category": "widgets",
+	"icon": "list-view",
+	"description": "A month of salat times, with Hijri dates, today highlighted and a print button.",
+	"keywords": [ "salat", "namaz", "prayer", "timetable", "month", "ramadan" ],
+	"textdomain": "salat-times",
+	"attributes": {
+		"lang": { "type": "string", "default": "" },
+		"nav": { "type": "boolean", "default": true }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ],
+		"spacing": { "margin": true }
+	},
+	"editorScript": "salat-times-blocks",
+	"style": "salat-times",
+	"viewScript": "salat-times"
+}
